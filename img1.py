@@ -57,6 +57,7 @@ model.compile(
 )
 
 model.fit(train_dataset, epochs=10, validation_data=test_dataset)
+
 test_loss, test_acc = model.evaluate(test_dataset)
 print(f"Test accuracy: {test_acc:.2f}")
 
