@@ -32,7 +32,7 @@ model.fit(train_images, train_labels, epochs=10, batch_size=64,
 test_loss, test_acc = model.evaluate(test_images, test_labels, verbose=2)
 print(f"Test accuracy: {test_acc:.2f}")
 
-probability_model = tf.keras.Sequential([model, Softmax()])
+probability_model = Sequential([model, Softmax()])
 predictions = probability_model.predict(test_images)
 print(f"Predicted label: {class_names[np.argmax(predictions[0])]} | True label: {class_names[test_labels[0][0]]}")
 
