@@ -23,21 +23,17 @@ wo = np.random.uniform(size=(hidden_layer_neurons, output_neurons))
 bo = np.random.uniform(size=(1, output_neurons))
 
 for epoch in range(epochs):
-    # Forward propagation
     hidden_input = np.dot(X, wh) + bh
     hidden_output = sigmoid(hidden_input)
     final_input = np.dot(hidden_output, wo) + bo
     predicted_output = sigmoid(final_input)
     
-    # Error calculation
     error = y - predicted_output
     d_predicted_output = error * sigmoid_derivative(predicted_output)
     
-    # Backpropagation
     error_hidden_layer = d_predicted_output.dot(wo.T)
     d_hidden_layer = error_hidden_layer * sigmoid_derivative(hidden_output)
     
-    # Update weights and biases
     wo += hidden_output.T.dot(d_predicted_output) * learning_rate
     bo += np.sum(d_predicted_output, axis=0, keepdims=True) * learning_rate
     wh += X.T.dot(d_hidden_layer) * learning_rate

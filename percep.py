@@ -29,12 +29,10 @@ class Perceptron:
         y_predicted = np.array([self.activation(x) for x in linear_output])
         return y_predicted
 
-# Example usage:
 if __name__ == "__main__":
     iris = load_iris()
     X = iris.data
     y = iris.target
-    # Select only data points where the target is 0 or 1
     X_filtered = X[y!=2]
     y_filtered = y[y!=2]
     p = Perceptron(learning_rate=0.1, n_iters=10)
